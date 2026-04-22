@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện số - Lan tỏa tri thức</title>
+    <style>
+        /* CSS để làm đẹp giao diện */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f4f7f6; }
+        header { background-color: #2c3e50; color: white; padding: 20px; text-align: center; }
+        
+        .container { max-width: 1000px; margin: 20px auto; padding: 20px; }
+        
+        /* Thanh tìm kiếm */
+        .search-box { width: 100%; padding: 12px; margin-bottom: 30px; border: 2px solid #ddd; border-radius: 25px; font-size: 16px; }
+
+        /* Danh sách sách */
+        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .book-card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; transition: 0.3s; }
+        .book-card:hover { transform: translateY(-5px); }
+        .book-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 5px; }
+        .book-card h3 { font-size: 18px; margin: 10px 0; color: #333; }
+        .btn-read { display: inline-block; padding: 8px 15px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; margin-top: 10px; }
+        
+        footer { text-align: center; padding: 20px; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>THƯ VIỆN SỐ</h1>
+    <p>Lan tỏa tri thức - Kết nối đam mê</p>
+</header>
+
+<div class="container">
+    <input type="text" id="searchInput" class="search-box" placeholder="Tìm tên sách bạn muốn đọc..." onkeyup="searchBook()">
+
+    <div class="book-grid" id="bookGrid">
+        <!-- Cuốn sách 1 -->
+        <div class="book-card" data-title="Đắc Nhân Tâm">
+            <img src="https://salt.tikicdn.com/cache/w1200/ts/product/45/3d/e4/1c0db0d40b84f6994027f3530a441366.jpg" alt="Book">
+            <h3>Đắc Nhân Tâm</h3>
+            <p>Dale Carnegie</p>
+            <a href="#" class="btn-read">Đọc ngay</a>
+        </div>
+
+        <!-- Cuốn sách 2 -->
+        <div class="book-card" data-title="Nhà Giả Kim">
+            <img src="https://nhasachphuongnam.com/images/detailed/163/nha-gia-kim.jpg" alt="Book">
+            <h3>Nhà Giả Kim</h3>
+            <p>Paulo Coelho</p>
+            <a href="#" class="btn-read">Đọc ngay</a>
+        </div>
+
+        <!-- Cuốn sách 3 -->
+        <div class="book-card" data-title="Tôi Thấy Hoa Vàng Trên Cỏ Xanh">
+            <img src="https://isach.net/images/story/toi_thay_hoa_vang_tren_co_xanh__nguyen_nhat_anh.jpg" alt="Book">
+            <h3>Hoa Vàng Cỏ Xanh</h3>
+            <p>Nguyễn Nhật Ánh</p>
+            <a href="#" class="btn-read">Đọc ngay</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; 2024 Thư viện số Lan tỏa tri thức - Dự án học tập
+</footer>
+
+<script>
+    // Hàm tìm kiếm sách đơn giản
+    function searchBook() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.getElementsByClassName('book-card');
+
+        for (let i = 0; i < cards.length; i++) {
+            let title = cards[i].getAttribute('data-title').toLowerCase();
+            if (title.includes(input)) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
